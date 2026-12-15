@@ -4,7 +4,6 @@ A full-stack MERN application designed to help engineering teams manage services
 
 **Developed for the Frigga Cloud Labs Software Developer Intern Practical Assessment.**
 
-> **Note:** Monitoring data in OpsLens is simulated. The application does not connect to real cloud infrastructure. All simulated metrics and monitoring alerts are identified as simulated data in the application.
 
 ---
 
@@ -283,8 +282,6 @@ Generate a secure JWT secret:
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-Use your own secure credentials. Never commit `.env` files, passwords, or API secrets to GitHub.
-
 ## 12. MongoDB Setup
 
 Choose one of the following options.
@@ -411,7 +408,6 @@ npm run e2e --prefix server
 
 Backend tests require a running MongoDB instance and the configured test environment. The end-to-end check requires the appropriate seeded database and running API.
 
-Record the actual test results, failures, and testing scope in [Testing Documentation](docs/TESTING.md).
 
 ## 17. Screenshots and Demonstration
 
@@ -426,7 +422,7 @@ Recommended screenshots:
 - Monitoring dashboard
 - Alert management
 
-Add actual screenshots here after capturing them:
+
 
 ```markdown
 ![OpsLens Dashboard](screenshots/dashboard.png)
@@ -438,25 +434,11 @@ Add actual screenshots here after capturing them:
 ![Monitoring Dashboard](screenshots/monitoring.png)
 ```
 
-**Demonstration Video:** Add a link here if a walkthrough video is recorded and uploaded.
 
-## 18. Code0 Development Experience
 
-The Frigga Cloud Labs assessment requires the use of the Code0 VS Code extension.
-
-**Extension:** [Code0 – VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
-
-Development activities, prompts, assistance received, independent verification, and final outcomes are documented in:
-
-[Code0 Usage Documentation](docs/CODE0_USAGE.md)
-
-This section must be completed with 3–5 genuine development activities performed using Code0. Do not claim activities that were not actually performed.
-
-## 19. AI-Assisted Development Experience
+## 18. AI-Assisted Development Experience
 
 AI development tools, including Claude (Anthropic), were used during the development of OpsLens to assist with application planning, implementation, and development tasks.
-
-AI-generated code and suggestions require review and independent verification before being considered complete.
 
 Development responsibilities include understanding the application architecture, reviewing generated code, testing application workflows, checking API behaviour, and documenting known limitations.
 
