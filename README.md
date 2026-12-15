@@ -1,152 +1,496 @@
 # OpsLens — Engineering Incident & Service Health Management Platform
 
-A full-stack MERN application for managing services, technical incidents, engineers, alerts and service health from one dashboard.
-Built for the Frigga Cloud Labs Software Developer Intern assessment.
+A full-stack MERN application designed to help engineering teams manage services, technical incidents, engineers, alerts, and service health through a centralized dashboard.
 
-> **Monitoring data is simulated.** OpsLens does not connect to any real cloud infrastructure; every metric and monitoring alert is synthetic and labelled **SIMULATED DATA** in the UI and API.
-> The app has **not** been deployed, and Code0 usage is **not yet recorded** (see [Code0](#21-code0-usage)).
+**Developed for the Frigga Cloud Labs Software Developer Intern Practical Assessment.**
+
+> **Note:** Monitoring data in OpsLens is simulated. The application does not connect to real cloud infrastructure. All simulated metrics and monitoring alerts are identified as simulated data in the application.
+
+---
 
 ## 1. Overview
-OpsLens gives engineering teams one place to see which services are healthy, report and investigate incidents, assign owners, record resolutions and review a complete audit trail.
 
-## 2. Problem statement
-When a service fails, teams lose time to scattered chat threads, unclear ownership and no record of what was tried. Leaders lack a live view of system health.
+OpsLens provides engineering teams with a centralized platform to monitor service health, report incidents, assign responsibilities, investigate problems, record resolutions, and maintain an activity history.
+
+It combines service management, incident tracking, monitoring simulations, alert management, and analytics in one role-based application.
+
+## 2. Problem Statement
+
+Engineering teams often face challenges when managing service failures and technical incidents:
+
+- Incident information is scattered across different communication channels.
+- Ownership and responsibility are unclear.
+- Investigation progress is difficult to track.
+- Historical incident records are not always maintained.
+- Teams lack a centralized view of service health.
 
 ## 3. Solution
-Services, incidents, alerts, monitoring and an activity log in one role-aware app. A validated incident workflow (Open → Investigating → Resolved, with reopening) captures notes, assignment and resolution, while a dashboard computed from MongoDB shows the current picture.
+
+OpsLens addresses these problems through a centralized incident and service health management platform.
+
+It provides a structured incident lifecycle:
+
+`Open → Investigating → Resolved`
+
+Incidents can also be reopened when necessary. Engineers can add investigation notes, assign responsibilities, record resolution details, and review the complete activity timeline.
 
 ## 4. Features
-* JWT auth, bcrypt hashing, token invalidation, rate limiting; public sign-up is always **VIEWER**.
-* RBAC enforced in the API (ADMIN / ENGINEER / VIEWER) and mirrored in the UI.
-* **Services:** CRUD, search, status/environment/category filters, pagination, per-service alert thresholds, associated incidents, health overview; deletion blocked while incidents are unresolved.
-* **Incidents:** create/edit/delete, assignment, validated status transitions, investigation notes, mandatory resolution notes, reopen, full timeline, search, filters, sort by date/severity, pagination, create-from-alert.
-* **Monitoring (simulated):** controlled simulation endpoint (no background writers), scenarios, history charts, health, uptime, threshold-based alert generation with de-duplication.
-* **Alerts:** list, filter, search, detail, acknowledge, link/unlink to incidents, unread badge.
-* **Dashboard:** 10 stat cards and 7 charts, all from MongoDB aggregations.
-* **Users (admin):** search, role/status filters, role changes, activate/deactivate, safe delete, last-admin protection.
-* **Activity log:** registration, login/logout, service/incident/alert/user actions with filters and pagination.
-* Responsive UI, toasts, confirm dialogs, loading/empty/error states.
 
-## 5. Technologies
-Frontend: React 18, Vite, JavaScript, Tailwind CSS 3, React Router 7, Axios, Recharts, Lucide React, Context API, React Hook Form, react-hot-toast.
-Backend: Node.js, Express 4, MongoDB, Mongoose 8, JWT, bcryptjs, express-validator, Helmet, CORS, express-rate-limit, Morgan.
-Testing: Jest, Supertest, Vitest, React Testing Library.
+### Authentication and Authorization
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Three roles: ADMIN, ENGINEER, and VIEWER.
+- Public registration assigns the VIEWER role by default.
+- Protected API routes and rate limiting.
 
-## 6. Architecture & folder structure
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+### Service Management
+- Create, view, update, and delete services.
+- Search and filter services.
+- Environment, category, and status filters.
+- Pagination.
+- Service health overview.
+- Configurable alert thresholds.
+- Associated incident tracking.
+- Prevent deletion of services with unresolved incidents.
 
-```
-opslens/
-├── client/            React app (src/{components,pages,layouts,context,hooks,routes,services,utils}, tests/)
-├── server/            Express API (src/{config,controllers,middleware,models,routes,services,validators,utils,scripts,tests})
-├── docs/              ARCHITECTURE, API_DOCUMENTATION, DATABASE_SCHEMA, TESTING, CODE0_USAGE, LIMITATIONS
-├── screenshots/       (add your own)
+### Incident Management
+- Create, view, update, and delete incidents.
+- Assign incidents to engineers.
+- Validated incident status transitions.
+- Investigation notes.
+- Mandatory resolution notes.
+- Reopen resolved incidents.
+- Complete incident timeline and activity history.
+- Search, filtering, sorting, and pagination.
+- Create incidents directly from alerts.
+
+### Monitoring (Simulated)
+- Run controlled monitoring simulations.
+- Support different monitoring scenarios.
+- View metric history and charts.
+- Display service health and uptime information.
+- Generate alerts based on configured thresholds.
+- Prevent duplicate alerts for the same active condition.
+
+### Alert Management
+- View and search alerts.
+- Filter alerts by status and other available criteria.
+- View alert details.
+- Acknowledge alerts.
+- Link and unlink alerts to incidents.
+- Unread alert indicator.
+
+### Dashboard
+- Service and incident statistics.
+- Dashboard charts and visualizations.
+- Aggregated information from MongoDB.
+- Centralized overview of engineering operations.
+
+### User Management
+- Admin-only user management.
+- Search and filter users.
+- Update user roles.
+- Activate and deactivate accounts.
+- Protected user deletion.
+- Last-admin protection.
+
+### Activity Logs
+- Track important user and system activities.
+- Record authentication and application actions.
+- Search, filter, and paginate activity records.
+
+### User Experience
+- Responsive user interface.
+- Loading, empty, and error states.
+- Toast notifications.
+- Confirmation dialogs.
+- Role-aware navigation and functionality.
+
+## 5. Technologies Used
+
+| Area | Technologies |
+|---|---|
+| Frontend | React 18, Vite, JavaScript |
+| Styling | Tailwind CSS 3 |
+| Routing | React Router |
+| API Communication | Axios |
+| Charts | Recharts |
+| Icons | Lucide React |
+| State Management | React Context API |
+| Forms | React Hook Form |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Validation | express-validator |
+| Security | Helmet, CORS, express-rate-limit |
+| Logging | Morgan |
+| Backend Testing | Jest, Supertest |
+| Frontend Testing | Vitest, React Testing Library |
+
+## 6. Application Architecture
+
+OpsLens follows a client-server architecture.
+
+- **Frontend:** React application responsible for the user interface and interactions.
+- **Backend:** Express.js REST API responsible for business logic, authentication, validation, and authorization.
+- **Database:** MongoDB stores users, services, incidents, alerts, monitoring metrics, and activity logs.
+
+### Project Structure
+
+```text
+OpsLens/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
+│   └── tests/
+│
+├── server/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── services/
+│       ├── validators/
+│       ├── utils/
+│       ├── scripts/
+│       └── tests/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── API_DOCUMENTATION.md
+│   ├── DATABASE_SCHEMA.md
+│   ├── TESTING.md
+│   ├── CODE0_USAGE.md
+│   └── LIMITATIONS.md
+│
+├── screenshots/
 ├── docker-compose.yml
-├── render.yaml        Render blueprint (API)
-└── package.json       root scripts
+├── render.yaml
+├── package.json
+└── README.md
 ```
 
-## 7. Database design
-Collections: User, Service, Incident, Alert, ActivityLog, MonitoringMetric (+ Counter for INC-/ALT- ids). Details in [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md).
+For additional details, see [Architecture Documentation](docs/ARCHITECTURE.md).
 
-## 8. API
-Full reference in [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
+## 7. Database Design
+
+The application uses MongoDB with Mongoose for database operations.
+
+Main collections:
+
+- User
+- Service
+- Incident
+- Alert
+- ActivityLog
+- MonitoringMetric
+- Counter (for generating incident and alert identifiers)
+
+For details, see [Database Schema](docs/DATABASE_SCHEMA.md).
+
+## 8. API Documentation
+
+The backend provides REST APIs for:
+
+- Authentication
+- Service management
+- Incident management
+- Monitoring
+- Alert management
+- Dashboard statistics
+- User management
+- Activity logs
+
+For endpoint details, see [API Documentation](docs/API_DOCUMENTATION.md).
 
 ## 9. Prerequisites
-Node.js ≥ 18 (developed on 22), npm, and either a local MongoDB 6+ or a MongoDB Atlas connection string (or Docker).
+
+Before running the application, install:
+
+- Node.js 18 or later.
+- npm.
+- MongoDB 6 or later, either locally or through MongoDB Atlas.
+
+Docker is an optional alternative for running MongoDB.
 
 ## 10. Installation
+
+Clone the repository:
+
 ```bash
-git clone <your-repo> opslens && cd opslens   # or unzip OpsLens-Complete-Project.zip
-npm run install:all          # installs server + client
-npm install                  # (optional) root dev tool: concurrently
+git clone https://github.com/shubam341/OpsLens.git
+cd OpsLens
 ```
 
-## 11. Environment setup
+Install dependencies:
+
+```bash
+npm run install:all
+```
+
+If required by the root development scripts, install root dependencies:
+
+```bash
+npm install
+```
+
+## 11. Environment Configuration
+
+Create environment files from the provided examples.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
+```
+
+**Linux/macOS:**
+
 ```bash
 cp server/.env.example server/.env
-cp client/.env.example client/.env      # optional for local dev
+cp client/.env.example client/.env
 ```
-Edit `server/.env`:
-* `MONGO_URI` — local (`mongodb://127.0.0.1:27017/opslens`) or Atlas.
-* `JWT_SECRET` — generate: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
-* `CLIENT_URL` — allowed browser origin(s), comma-separated.
-* `SEED_*` — development seed credentials. `.env` files are git-ignored; never commit secrets.
 
-## 12. MongoDB setup
-* **Local:** install MongoDB Community and start `mongod` (default port 27017).
-* **Docker:** `docker run -d -p 27017:27017 --name opslens-mongo mongo:7`.
-* **Atlas:** create a free cluster, add a DB user, allow your IP (or `0.0.0.0/0` for demos), copy the `mongodb+srv://…` string into `MONGO_URI`.
+Configure the backend environment variables in `server/.env`:
 
-## 13. Seeding demo data
+| Variable | Description |
+|---|---|
+| MONGO_URI | MongoDB connection string |
+| JWT_SECRET | Secret used for signing JWTs |
+| CLIENT_URL | Allowed frontend origin(s) |
+| SEED_* | Development seed account configuration |
+
+Example local MongoDB connection:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/opslens
+```
+
+Generate a secure JWT secret:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Use your own secure credentials. Never commit `.env` files, passwords, or API secrets to GitHub.
+
+## 12. MongoDB Setup
+
+Choose one of the following options.
+
+### Option A: Local MongoDB
+
+Install MongoDB Community Edition and start the MongoDB service.
+
+The default local connection is:
+
+```text
+mongodb://127.0.0.1:27017/opslens
+```
+
+### Option B: Docker
+
+If Docker is installed and running:
+
+```bash
+docker run -d -p 27017:27017 --name opslens-mongo mongo:7
+```
+
+### Option C: MongoDB Atlas
+
+1. Create a MongoDB Atlas account.
+2. Create a cluster.
+3. Configure a database user.
+4. Configure network access.
+5. Copy the MongoDB connection string.
+6. Add the connection string to `MONGO_URI` in `server/.env`.
+
+## 13. Seed Demo Data
+
+After configuring MongoDB and the environment variables, run:
+
 ```bash
 npm run seed
 ```
-Creates 1 admin, 3 engineers, 1 viewer, 5 services, 9 incidents, 9 alerts, ~480 simulated metrics and sample activity. It is safe to re-run (it looks records up by natural keys and doesn't duplicate). In `NODE_ENV=production` it refuses to run without explicit `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD`.
 
-## 14. Running
+The seed script creates sample users, services, incidents, alerts, simulated monitoring metrics, and activity records.
+
+Configure seed credentials through environment variables before running the script.
+
+Use strong, unique passwords for demonstration accounts. Do not use development passwords for shared or public demonstrations.
+
+## 14. Running the Application
+
+Start the frontend and backend together:
+
 ```bash
-npm run dev            # API on :5000 and client on :5173 together
-# or separately:
+npm run dev
+```
+
+Alternatively, run them separately:
+
+**Backend:**
+
+```bash
 npm run dev:server
+```
+
+**Frontend:**
+
+```bash
 npm run dev:client
 ```
-Open http://localhost:5173. The Vite dev server proxies `/api` to the API.
-Production-style: `npm run build`, then `npm start --prefix server`.
 
-## 15. Demo credentials (development only — change before any shared use)
-| Role | Email | Password |
-|---|---|---|
-| ADMIN | `admin@opslens.dev` | `ChangeMe!Admin1` |
-| ENGINEER | `maya.chen@opslens.dev` (also `raj.patel@…`, `lena.fischer@…`) | `ChangeMe!User1` |
-| VIEWER | `viewer@opslens.dev` | `ChangeMe!User1` |
+Default development URLs:
 
-These are placeholders from `.env.example`; set your own `SEED_*` values to change them.
+| Component | URL |
+|---|---|
+| React Frontend | http://localhost:5173 |
+| Express Backend | http://localhost:5000 |
 
-## 16. Demo walkthrough (the brief's scenario)
-1. Log in as `maya.chen@opslens.dev`; open **Dashboard** — Payment Service shows **Down**.
-2. **Incidents → Report incident**: Payment Service, Critical, title "Payment database connection failure".
-3. Assign an engineer, then **Start investigating**, add investigation notes.
-4. **Resolve…** — resolution notes are mandatory.
-5. Review the **timeline**; the **Dashboard** counts update; **Activity logs** show every step.
-6. **Monitoring → Run simulation** (scenario *Outage*) to generate simulated alerts, then open **Alerts** → *Create incident from alert*.
+Open the frontend in your browser:
 
-## 17. Testing
+http://localhost:5173
+
+The Vite development server proxies API requests under `/api` to the backend.
+
+For a production-style build:
+
 ```bash
-npm run test:server    # 43 tests, needs a running MongoDB (uses an isolated test DB)
-npm run test:client    # 25 tests
-npm run e2e --prefix server   # live workflow check (needs seeded DB + running API)
+npm run build
+npm start --prefix server
 ```
-Results and scope: [docs/TESTING.md](docs/TESTING.md).
 
-## 18. Screenshots
-None included — the build environment had no browser. Add yours to `screenshots/` and link them here.
+## 15. Application Workflow
 
-## 19. Docker
+A typical incident management workflow:
+
+1. Log in with an authorized account.
+2. Open the Dashboard to review service health and incident statistics.
+3. Navigate to Services to view available services.
+4. Create an incident and select its severity and affected service.
+5. Assign the incident to an engineer.
+6. Move the incident into the Investigating state.
+7. Add investigation notes.
+8. Resolve the incident with the required resolution notes.
+9. Review the incident timeline and activity logs.
+10. Use the Monitoring section to run a simulated scenario and review generated alerts.
+
+## 16. Testing
+
+The project includes backend and frontend test suites.
+
+**Run backend tests:**
+
 ```bash
-docker compose up --build
-docker compose exec server node src/scripts/seed.js
-# open http://localhost:8080
+npm run test:server
 ```
-Provided but **not executed** during development (no Docker daemon was available).
 
-## 20. Deployment (Vercel + Render + Atlas)
-Not yet deployed. Steps:
-1. **Atlas:** create the cluster/user, allow network access, copy the connection string.
-2. **Render (API):** New → Blueprint (uses `render.yaml`) or a Web Service with root `server`, build `npm ci --omit=dev`, start `npm start`. Set `MONGO_URI`, `CLIENT_URL` (your Vercel URL, e.g. `https://opslens.vercel.app`), `JWT_SECRET` (generated), `NODE_ENV=production`. Health check: `/api/health`.
-3. **Seed once** (from your machine): `MONGO_URI=<atlas-uri> NODE_ENV=production SEED_ADMIN_PASSWORD=… SEED_USER_PASSWORD=… npm run seed`.
-4. **Vercel (client):** import the repo, root directory `client`, framework Vite, build `npm run build`, output `dist`. Set `VITE_API_URL=https://<your-render-service>.onrender.com/api`. `client/vercel.json` provides the SPA rewrite.
-5. **CORS:** `CLIENT_URL` on Render must exactly match the Vercel origin (no trailing slash).
-Note: Render's free tier sleeps when idle; the first request can take ~30 s.
+**Run frontend tests:**
 
-## 21. Code0 usage
-**Not yet completed.** The assessment requires you to use the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0). [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md) is a clearly marked pending template with suggested activities; fill it in only with what you really did.
+```bash
+npm run test:client
+```
 
-## 22. AI-assisted development experience
-This codebase was produced by Claude (Anthropic) acting as an autonomous development agent, then verified by executing the test suites against a real MongoDB. That process surfaced and fixed a genuine bug (JWT invalidation after password change) and shaped decisions such as the Mongoose 9 upgrade being reverted when it couldn't be verified. Add your own reflection here after reviewing the code yourself — be ready to explain every module in a demo.
+**Run the backend end-to-end workflow check:**
 
-## 23. Known limitations
-See [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Highlights: simulated monitoring only; stateless JWT logout; no email/password recovery; Mongoose 8 driver advisories pending an upgrade you should verify; Docker/deploy configs untested; no screenshots.
+```bash
+npm run e2e --prefix server
+```
 
-## 24. Future improvements
-WebSocket live updates, email/Slack notifications, httpOnly-cookie sessions, TTL index for metrics, route-level code splitting, Playwright E2E tests, real monitoring integrations (Prometheus/CloudWatch), on-call schedules and SLA tracking.
+Backend tests require a running MongoDB instance and the configured test environment. The end-to-end check requires the appropriate seeded database and running API.
+
+Record the actual test results, failures, and testing scope in [Testing Documentation](docs/TESTING.md).
+
+## 17. Screenshots and Demonstration
+
+Application screenshots should be stored in the `screenshots/` directory.
+
+Recommended screenshots:
+
+- Login page
+- Dashboard
+- Service management
+- Incident management and incident details
+- Monitoring dashboard
+- Alert management
+
+Add actual screenshots here after capturing them:
+
+```markdown
+![OpsLens Dashboard](screenshots/dashboard.png)
+
+![Service Management](screenshots/services.png)
+
+![Incident Management](screenshots/incidents.png)
+
+![Monitoring Dashboard](screenshots/monitoring.png)
+```
+
+**Demonstration Video:** Add a link here if a walkthrough video is recorded and uploaded.
+
+## 18. Code0 Development Experience
+
+The Frigga Cloud Labs assessment requires the use of the Code0 VS Code extension.
+
+**Extension:** [Code0 – VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
+
+Development activities, prompts, assistance received, independent verification, and final outcomes are documented in:
+
+[Code0 Usage Documentation](docs/CODE0_USAGE.md)
+
+This section must be completed with 3–5 genuine development activities performed using Code0. Do not claim activities that were not actually performed.
+
+## 19. AI-Assisted Development Experience
+
+AI development tools, including Claude (Anthropic), were used during the development of OpsLens to assist with application planning, implementation, and development tasks.
+
+AI-generated code and suggestions require review and independent verification before being considered complete.
+
+Development responsibilities include understanding the application architecture, reviewing generated code, testing application workflows, checking API behaviour, and documenting known limitations.
+
+The specific Code0 activities required by the assessment are documented separately in [Code0 Usage Documentation](docs/CODE0_USAGE.md).
+
+## 20. Known Limitations
+
+The current implementation has the following limitations:
+
+- Monitoring metrics and alerts are simulated rather than collected from real infrastructure.
+- The application does not integrate with live cloud monitoring providers.
+- JWT-based authentication has limitations compared with server-managed session or cookie-based authentication.
+- Password recovery and email notifications are not currently implemented.
+- Docker and deployment configurations should be independently verified before production use.
+- The application has not been deployed unless a live deployment link is added to this README.
+
+For additional details, see [Known Limitations](docs/LIMITATIONS.md).
+
+## 21. Future Improvements
+
+Potential improvements include:
+
+- Real-time updates using WebSockets.
+- Integration with Prometheus or AWS CloudWatch.
+- Email and Slack notifications.
+- Secure session management using HTTP-only cookies.
+- Automated end-to-end testing using Playwright.
+- On-call scheduling and SLA tracking.
+- Additional monitoring and analytics capabilities.
+
+## 22. Repository
+
+**GitHub Repository:** [https://github.com/shubam341/OpsLens](https://github.com/shubam341/OpsLens)
+
+---
+
+**Developed as a practical full-stack MERN project for the Frigga Cloud Labs Software Developer Intern assessment.**
